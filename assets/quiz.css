@@ -28,6 +28,7 @@ button, input, textarea { font: inherit; }
 .bq-illustration { align-self: center; width: min(100%, 540px); }
 .bq-illustration img { width: 100%; height: auto; max-height: 640px; object-fit: contain; object-position: center bottom; }
 .bq-card { position: relative; background: var(--bq-surface); border: 1px solid var(--bq-border); border-radius: 22px; padding: 18px 18px 20px; box-shadow: 0 18px 42px rgba(63, 82, 154, .08); min-height: 720px; display: flex; flex-direction: column; }
+.bq-card [hidden] { display: none !important; }
 .bq-feedback { margin-bottom: 14px; padding: 14px 16px; border-radius: 14px; background: #fff1f1; color: #9e3030; border: 1px solid #f1c1c1; font-size: .95rem; line-height: 1.5; }
 .bq-panel { display: none; flex: 1 1 auto; }
 .bq-panel.is-active { display: block; }
