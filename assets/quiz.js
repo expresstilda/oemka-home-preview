@@ -142,7 +142,7 @@
   function goNext() { hideFeedback(); if (!isStepValid(currentStepId, true)) { if (feedback.hidden) showFeedback("Пожалуйста, заполните обязательные поля на этом шаге."); return; } var steps = getVisibleSteps(); var next = steps[steps.indexOf(currentStepId) + 1]; if (next) goToStep(next); }
   function goBack() { hideFeedback(); clearVisibleErrors(); var steps = getVisibleSteps(); var prev = steps[steps.indexOf(currentStepId) - 1]; if (prev) { currentStepId = prev; render(); } }
   function scheduleAutoAdvance() { window.clearTimeout(autoAdvanceTimer); autoAdvanceTimer = window.setTimeout(function () { goNext(); }, AUTO_ADVANCE_DELAY); }
-  function maybeAutoAdvance(stepId) { if (stepId !== currentStepId) return; if (stepId === "source") { var sourceValue = getCheckedValue("source_type"); if (sourceValue === "У меня свое изделие") scheduleAutoAdvance(); if (sourceValue === "Нужна помощь с подбором и покупкой изделия" && isStepValid("source", false)) scheduleAutoAdvance(); return; } if (stepId === "product" || stepId === "volume" || stepId === "layout" || stepId === "deadline") if (isStepValid(stepId, false)) scheduleAutoAdvance(); }
+  function maybeAutoAdvance(stepId) { if (stepId !== currentStepId) return; if (stepId === "source") { var sourceValue = getCheckedValue("source_type"); if (sourceValue === "У меня свое изделие") scheduleAutoAdvance(); return; } if (stepId === "product" || stepId === "volume" || stepId === "layout" || stepId === "deadline") if (isStepValid(stepId, false)) scheduleAutoAdvance(); }
   function handleExclusiveExtra(input) { if (input.name !== "extra_services[]") return; if (input.hasAttribute("data-exclusive-choice") && input.checked) extraServiceInputs.forEach(function (field) { if (field !== input) field.checked = false; }); if (!input.hasAttribute("data-exclusive-choice") && input.checked) extraServiceInputs.forEach(function (field) { if (field.hasAttribute("data-exclusive-choice")) field.checked = false; }); }
 
   form.addEventListener("change", function (event) {
@@ -154,10 +154,10 @@
     if (target.name === "extra_services[]") { handleExclusiveExtra(target); render(); return; }
     if (radioGroups.indexOf(target.name) !== -1) { render(); maybeAutoAdvance(currentStepId); return; }
     if (target.name === "contact_channel") { render(); return; }
-    if (target.type === "file") { var fileError = validateFileField(target, false); if (fileError) showFeedback(fileError); render(); if (target.name === "source_brief_file") maybeAutoAdvance("source"); }
+    if (target.type === "file") { var fileError = validateFileField(target, false); if (fileError) showFeedback(fileError); render(); }
   });
 
-  form.addEventListener("input", function (event) { var target = event.target; if (target === sourceBriefText) { setFieldInvalid(sourceBriefText, false); render(); maybeAutoAdvance("source"); return; } if (target === phoneField || target === telegramField || target === emailField) render(); });
+  form.addEventListener("input", function (event) { var target = event.target; if (target === sourceBriefText) { setFieldInvalid(sourceBriefText, false); render(); return; } if (target === phoneField || target === telegramField || target === emailField) render(); });
   consentField.addEventListener("change", function () { render(); });
   backButton.addEventListener("click", goBack);
   nextButton.addEventListener("click", goNext);
